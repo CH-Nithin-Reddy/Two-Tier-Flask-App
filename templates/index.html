@@ -1,230 +1,646 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prashant | Flask App 🚀</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CH Nithin Reddy | DevOps Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --card: #1c1c26;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b6b;
+    --text: #f0f0f5;
+    --muted: #8888aa;
+    --muted2: #5555770;
+    --tag-bg: rgba(108,99,255,0.12);
+    --tag-text: #a89fff;
+  }
 
-        body {
-            background: linear-gradient(160deg, #0C0D16, #1A1C2B);
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
+  html { scroll-behavior: smooth; }
 
-        /* Flex container for profile + content */
-        .container {
-            display: flex;
-            flex-direction: row;
-            max-width: 1050px;
-            width: 100%;
-            padding: 30px;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-        }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
-        /* Left side: profile photo */
-        .profile-photo {
-            flex: 0 0 200px;
-            margin-right: 30px;
-        }
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
 
-        .profile-photo img {
-            width: 100%;
-            border-radius: 50%;
-            border: 3px solid #5599FF;
-            box-shadow: 0 4px 15px rgba(85, 153, 255, 0.5);
-        }
+  /* ── GLOW ORBS ── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb1 { width: 500px; height: 500px; background: var(--accent); top: -150px; left: -100px; }
+  .orb2 { width: 400px; height: 400px; background: var(--accent2); bottom: -100px; right: -80px; }
+  .orb3 { width: 300px; height: 300px; background: var(--accent3); top: 50%; left: 60%; opacity: 0.10; }
 
-        /* Right side: content */
-        .content {
-            flex: 1;
-        }
+  /* ── LAYOUT ── */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
 
-        .header h1 {
-            font-size: 2rem;
-            font-weight: 600;
-            color: #5599FF;
-            margin-bottom: 8px;
-        }
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0 0;
+    margin-bottom: 80px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-badge {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border2);
+    background: var(--bg3);
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+  .nav-badge::before {
+    content: '';
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent2);
+    margin-right: 7px;
+    vertical-align: middle;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
 
-        .header p {
-            font-size: 1rem;
-            color: #ccc;
-            margin-bottom: 15px;
-        }
+  /* ── HERO ── */
+  .hero { margin-bottom: 70px; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    background: rgba(108,99,255,0.1);
+    border: 1px solid rgba(108,99,255,0.25);
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+    color: var(--text);
+  }
+  .hero h1 .grad {
+    background: linear-gradient(135deg, #6c63ff 0%, #00d4aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-desc {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 580px;
+    font-weight: 300;
+  }
+  .hero-desc strong { color: var(--text); font-weight: 500; }
 
-        .about {
-            margin-bottom: 20px;
-            padding: 10px 15px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.05);
-        }
+  /* ── TAGS ── */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border: 1px solid rgba(108,99,255,0.2);
+    letter-spacing: 0.2px;
+  }
+  .tag.green { background: rgba(0,212,170,0.1); color: #4dffd6; border-color: rgba(0,212,170,0.2); }
+  .tag.red { background: rgba(255,107,107,0.1); color: #ff9f9f; border-color: rgba(255,107,107,0.2); }
 
-        .about h2 {
-            font-size: 1.3rem;
-            color: #5599FF;
-            margin-bottom: 8px;
-        }
+  /* ── SECTION TITLE ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
 
-        .about p {
-            font-size: 0.95rem;
-            color: #ddd;
-            line-height: 1.5;
-        }
+  /* ── ABOUT CARD ── */
+  .about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .about-card:hover { border-color: var(--border2); }
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(108,99,255,0.5), transparent);
+  }
 
-        .messages {
-            margin-bottom: 15px;
-            padding: 12px;
-            background: rgba(85, 153, 255, 0.08);
-            border: 1px solid rgba(85, 153, 255, 0.2);
-            border-radius: 12px;
-            max-height: 200px;
-            overflow-y: auto;
-            text-align: left;
-        }
+  /* ── AVATAR ROW ── */
+  .avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6c63ff, #00d4aa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: #fff;
+    flex-shrink: 0;
+    letter-spacing: -1px;
+  }
+  .avatar-info h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.4px;
+  }
+  .avatar-info p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
 
-        .messages p {
-            padding: 8px;
-            background: rgba(255, 255, 255, 0.07);
-            border-radius: 8px;
-            margin-bottom: 6px;
-            font-size: 0.95rem;
-        }
+  .about-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .about-text strong { color: var(--text); font-weight: 500; }
 
-        input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid rgba(85, 153, 255, 0.3);
-            background: rgba(255, 255, 255, 0.05);
-            color: #fff;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
+  /* ── STACK GRID ── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stack-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.2s;
+    cursor: default;
+  }
+  .stack-item:hover {
+    border-color: rgba(108,99,255,0.4);
+    transform: translateY(-2px);
+  }
+  .stack-icon { font-size: 24px; margin-bottom: 8px; }
+  .stack-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.2px;
+  }
+  .stack-role {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
 
-        input[type="text"]:focus {
-            border-color: #5599FF;
-            box-shadow: 0 0 12px rgba(85, 153, 255, 0.6);
-            outline: none;
-        }
+  /* ── PIPELINE VISUAL ── */
+  .pipeline-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pipeline-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,212,170,0.5), transparent);
+  }
+  .pipeline-flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .p-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .p-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .p-dot.purple { background: var(--accent); }
+  .p-dot.teal   { background: var(--accent2); }
+  .p-dot.red    { background: var(--accent3); }
+  .p-arrow {
+    color: var(--muted);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
 
-        input[type="submit"] {
-            width: 100%;
-            padding: 12px;
-            background: #5599FF;
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: all 0.3s ease;
-        }
+  /* ── MESSAGE SECTION ── */
+  .msg-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .msg-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,107,107,0.4), transparent);
+  }
 
-        input[type="submit"]:hover {
-            background: #417ad6;
-            box-shadow: 0 0 15px rgba(85, 153, 255, 0.6);
-            transform: translateY(-2px);
-        }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: rgba(108,99,255,0.6);
+    box-shadow: 0 0 0 3px rgba(108,99,255,0.1);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #44445a; }
 
-        /* Responsive */
-        @media (max-width: 800px) {
-            .container {
-                flex-direction: column;
-                align-items: center;
-            }
+  .btn-submit {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), #4d44cc);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-submit:hover { opacity: 0.88; }
+  .btn-submit:active { transform: scale(0.99); }
 
-            .profile-photo {
-                margin-right: 0;
-                margin-bottom: 20px;
-                flex: 0 0 auto;
-            }
-        }
-    </style>
+  /* ── MESSAGES LIST ── */
+  .messages-list { margin-top: 28px; }
+  .messages-list h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .msg-bubble {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+    border-left: 3px solid var(--accent);
+    font-weight: 300;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 32px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    margin-top: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 12px;
+  }
+  footer p {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  footer p span { color: var(--accent); }
+  .footer-stack {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .footer-badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero        { animation: fadeUp 0.6s ease both; }
+  .about-card  { animation: fadeUp 0.6s 0.1s ease both; }
+  .stack-grid  { animation: fadeUp 0.6s 0.2s ease both; }
+  .pipeline-card { animation: fadeUp 0.6s 0.3s ease both; }
+  .msg-card    { animation: fadeUp 0.6s 0.4s ease both; }
+
+  @media (max-width: 600px) {
+    nav { margin-bottom: 50px; }
+    .hero h1 { letter-spacing: -1px; }
+    .pipeline-flow { gap: 6px; }
+    .p-step { font-size: 12px; padding: 8px 10px; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
 </head>
-
 <body>
-    <div class="container">
-        <!-- Profile photo -->
-        <div class="profile-photo">
-            <img src="1.png" alt="Prashant Photo">
-        </div>
 
-        <!-- Content -->
-        <div class="content">
-            <div class="header">
-                <h1>Prashant Gohil | DevOps Enthusiast</h1>
-                <p>Student | Aspiring Cloud & DevOps Engineer</p>
-            </div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
 
-            <div class="about">
-                <h2>About Me</h2>
-                <p>Hi, I'm <b>Prashant</b> 👋, a student and aspiring Cloud & DevOps engineer.</p>
-                <p style="margin-top:10px;">
-                    <b>Project:</b> I have deployed a 2-tier Flask application (Flask + MySQL) on AWS EC2 using Docker.  
-                    I used Docker Compose to manage both containers with volumes and a custom network.  
-                    The source code is hosted on GitHub, and Jenkins is integrated to set up a CI/CD pipeline for automated deployment.
-                </p>
-            </div>
+<div class="wrapper">
 
-            <div class="messages">
-                {% for message in messages %}
-                    <p>{{ message[0] }}</p>
-                {% endfor %}
-            </div>
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">N<span>.</span>Reddy</div>
+    <div class="nav-badge">Open to Opportunities</div>
+  </nav>
 
-            <form id="messageForm">
-                <input type="text" name="new_message" placeholder="Type your message..." required>
-                <input type="submit" value="Send">
-            </form>
-        </div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">👋 Hey there</div>
+    <h1>
+      CH Nithin Reddy<br/>
+      <span class="grad">DevOps Enthusiast</span>
+    </h1>
+    <p class="hero-desc">
+      <strong>Student & Aspiring Cloud / DevOps Engineer</strong> — building real-world pipelines,
+      containerizing apps, and automating deployments on AWS. Currently diving deep into
+      CI/CD, Docker, Jenkins, and cloud infrastructure.
+    </p>
+    <div class="tags">
+      <span class="tag">AWS EC2</span>
+      <span class="tag">Docker</span>
+      <span class="tag">Jenkins</span>
+      <span class="tag green">CI / CD</span>
+      <span class="tag green">Docker Compose</span>
+      <span class="tag">Flask</span>
+      <span class="tag">MySQL</span>
+      <span class="tag red">GitHub</span>
     </div>
+  </section>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        $(document).ready(function() {
-            $("#messageForm").on("submit", function(event) {
-                event.preventDefault();
-                let messageInput = $("input[name='new_message']");
-                let message = messageInput.val().trim();
+  <!-- ABOUT -->
+  <div class="section-label">About Me</div>
+  <div class="about-card">
+    <div class="avatar-row">
+      <div class="avatar">NR</div>
+      <div class="avatar-info">
+        <h2>CH Nithin Reddy</h2>
+        <p>Student · Aspiring Cloud & DevOps Engineer</p>
+      </div>
+    </div>
+    <p class="about-text">
+      Hi, I'm Nithin 👋 — a student passionate about <strong>Cloud & DevOps engineering</strong>.
+      This project showcases a fully automated <strong>CI/CD pipeline</strong> I built to deploy a
+      <strong>Two-Tier Flask + MySQL application</strong> on <strong>AWS EC2</strong>.
+      I containerized the app using <strong>Docker</strong>, orchestrated both services with
+      <strong>Docker Compose</strong> using volumes and a custom network, hosted the source on
+      <strong>GitHub</strong>, and integrated <strong>Jenkins</strong> to automate the entire
+      build and deployment process — hands-free on every git push.
+    </p>
+  </div>
 
-                if (message === "") {
-                    alert("Message cannot be empty!");
-                    return;
-                }
+  <!-- TECH STACK -->
+  <div class="section-label">Tech Stack</div>
+  <div class="stack-grid">
+    <div class="stack-item">
+      <div class="stack-icon">☁️</div>
+      <div class="stack-name">AWS EC2</div>
+      <div class="stack-role">Cloud Server</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">🐳</div>
+      <div class="stack-name">Docker</div>
+      <div class="stack-role">Containers</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">🐙</div>
+      <div class="stack-name">Compose</div>
+      <div class="stack-role">Orchestration</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">🤖</div>
+      <div class="stack-name">Jenkins</div>
+      <div class="stack-role">CI / CD</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">🐍</div>
+      <div class="stack-name">Flask</div>
+      <div class="stack-role">Web App</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">🗄️</div>
+      <div class="stack-name">MySQL</div>
+      <div class="stack-role">Database</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">🐙</div>
+      <div class="stack-name">GitHub</div>
+      <div class="stack-role">Version Control</div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-icon">🔗</div>
+      <div class="stack-name">Webhooks</div>
+      <div class="stack-role">Auto-trigger</div>
+    </div>
+  </div>
 
-                $.ajax({
-                    url: "/submit",
-                    type: "POST",
-                    data: { new_message: message },
-                    success: function(response) {
-                        if (response && response.message) {
-                            $(".messages").append("<p>" + response.message + "</p>");
-                            messageInput.val("");
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("AJAX Error:", status, error);
-                    }
-                });
-            });
-        });
-    </script>
+  <!-- PIPELINE -->
+  <div class="section-label">CI/CD Pipeline</div>
+  <div class="pipeline-card">
+    <p style="font-size:14px; color: var(--muted); line-height:1.7; font-weight:300;">
+      Every <strong style="color:var(--text); font-weight:500;">git push</strong> to the main branch
+      automatically triggers Jenkins via a GitHub webhook — no manual steps, no SSH, nothing.
+    </p>
+    <div class="pipeline-flow">
+      <div class="p-step"><div class="p-dot red"></div>Git Push</div>
+      <div class="p-arrow">→</div>
+      <div class="p-step"><div class="p-dot red"></div>Webhook Fires</div>
+      <div class="p-arrow">→</div>
+      <div class="p-step"><div class="p-dot purple"></div>Jenkins Triggered</div>
+      <div class="p-arrow">→</div>
+      <div class="p-step"><div class="p-dot purple"></div>Clone Code</div>
+      <div class="p-arrow">→</div>
+      <div class="p-step"><div class="p-dot purple"></div>Docker Build</div>
+      <div class="p-arrow">→</div>
+      <div class="p-step"><div class="p-dot teal"></div>Deploy ✓</div>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="section-label">Leave a Message</div>
+  <div class="msg-card">
+    <form method="POST" action="/">
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea name="message" rows="3" placeholder="Say hello, leave feedback, or just test the app..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Message →</button>
+    </form>
+
+    <div class="messages-list">
+      <h3>Messages</h3>
+      {% if messages %}
+        {% for message in messages %}
+          <div class="msg-bubble">{{ message }}</div>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state">No messages yet — be the first to say hello! 👋</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built by <span>CH Nithin Reddy</span> · Deployed on AWS EC2</p>
+    <div class="footer-stack">
+      <span class="footer-badge">Flask</span>
+      <span class="footer-badge">Docker</span>
+      <span class="footer-badge">Jenkins</span>
+      <span class="footer-badge">AWS</span>
+    </div>
+  </footer>
+
+</div>
 </body>
 </html>
