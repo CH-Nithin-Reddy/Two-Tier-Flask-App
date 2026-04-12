@@ -338,22 +338,3 @@ These are set in `docker-compose.yml` and injected into the Flask container at r
 | `Authentication failed` on git push | Using password instead of PAT | Generate a Personal Access Token on GitHub and use it as the password |
 | Webhook shows red ✗ on GitHub | Port 8080 not open in EC2 security group | Add inbound rule for port 8080 in AWS Security Group |
 
----
-
-## What I Changed from the Original
-
-This project is based on the original work by [Prashant Gohel](https://github.com/prashantgohel321/DevOps-Project-Two-Tier-Flask-App). Here's what I added and changed:
-
-- **Rebuilt the entire frontend** (`templates/index.html`) from scratch with a modern dark-themed UI — hero section, about me card, tech stack grid, CI/CD pipeline flow visualization, and a styled message form
-- **Set up the full Jenkins CI/CD pipeline** from scratch on a fresh AWS EC2 instance
-- **Configured GitHub Webhooks** for zero-touch auto-deployment on every push
-- **Debugged and fixed** Jenkins installation issues caused by outdated official documentation (wrong Java version + expired GPG key)
-- **Personalized** all app content with my own details
-
----
-
-## Credits
-
-Original project by **Prashant Gohel** → [github.com/prashantgohel321](https://github.com/prashantgohel321)
-
-Built and extended by **CH Nithin Reddy** — Student | Aspiring Cloud & DevOps Engineer
